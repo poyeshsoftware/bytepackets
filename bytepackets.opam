@@ -1,0 +1,23 @@
+opam-version: "2.0"
+synopsis: "Batch encoded records within exact byte and item limits"
+description: """
+Group already encoded strings into ordered payloads while accounting for
+prefixes, separators and suffixes. A persistent builder supports incremental
+input, explicit flushes and per-record overflow handling. A sequence fold
+reports oversized records with their input positions. No runtime dependencies
+outside the OCaml standard library."""
+maintainer: ["poyeshsoftware@gmail.com"]
+authors: ["Peyman GhaderKourehpaz"]
+license: "MIT"
+homepage: "https://github.com/poyeshsoftware/bytepackets"
+bug-reports: "https://github.com/poyeshsoftware/bytepackets/issues"
+dev-repo: "git+https://github.com/poyeshsoftware/bytepackets.git"
+depends: [
+  "ocaml" {>= "4.08"}
+  "dune" {>= "2.9"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs]
+  ["dune" "runtest" "-p" name "-j" jobs] {with-test}
+]
